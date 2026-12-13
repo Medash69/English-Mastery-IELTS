@@ -7,6 +7,7 @@ from hmac import compare_digest
 from http.cookies import CookieError, SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import os
 from os import fstat
 from pathlib import Path
 import re
@@ -443,7 +444,7 @@ def handler_for(store, port):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8765")))
     parser.add_argument("--listen", default="127.0.0.1")
     parser.add_argument("--db", type=Path, default=ROOT / "data" / "progress.sqlite3")
     parser.add_argument("--open", action="store_true", help="Ouvrir le navigateur")

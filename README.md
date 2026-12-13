@@ -67,6 +67,19 @@ docker compose up --build
 
 Le déploiement public doit utiliser HTTPS, une sauvegarde persistante de `data/`, des variables secrètes hors du dépôt et des supports dont les licences autorisent la redistribution.
 
+### Déployer la version complète avec Render
+
+1. Crée un compte sur [Render](https://render.com/).
+2. Choisis **New → Web Service**.
+3. Connecte le dépôt `Medash69/English-Mastery-IELTS`.
+4. Comme **Root Directory**, indique `english-mastery`.
+5. Choisis **Docker** comme environnement.
+6. Lance le déploiement.
+
+Le serveur lit automatiquement la variable `PORT` fournie par Render. Pour conserver les profils et les résultats après un redémarrage, ajoute un disque persistant monté sur `/app/data`. Sans disque persistant, le site fonctionne mais la base SQLite peut être perdue lors d’un nouveau déploiement.
+
+Les supports privés dans `materials/` ne sont pas envoyés par le dépôt public. Pour les utiliser sur Render, utilise un dépôt privé ou un stockage privé autorisé. Ne publie pas de PDF, audio ou données d’utilisateurs sans vérifier les droits.
+
 ## Où commencer
 
 Si le site tournait déjà avant cette mise à jour, arrête-le avec Ctrl+C et relance-le depuis le même dossier. Ouvre **Mon profil** et crée un profil avec ton nom et un mot de passe. Pour récupérer ta progression existante, garde l’option de rattachement cochée lors de la création du premier profil. Au lancement suivant, utilise le même profil si une connexion est demandée.
