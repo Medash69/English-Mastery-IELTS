@@ -1,0 +1,15 @@
+services:
+  english-mastery:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - english-progress:/app/data
+      - type: bind
+        source: ./materials
+        target: /app/materials
+        read_only: true
+        bind:
+          create_host_path: false
+volumes:
+  english-progress:

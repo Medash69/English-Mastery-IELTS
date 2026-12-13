@@ -1,0 +1,14 @@
+{
+  "name": "English Mastery · Road to IELTS",
+  "short_name": "English Mastery",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f5fa",
+  "theme_color": "#12233c",
+  "icons": [
+    {"src":"/icons/mastery.png","type":"image/png","sizes":"192x192"},
+    {"src":"/icons/mastery-512.png","type":"image/png","sizes":"512x512"}
+  ]
+}

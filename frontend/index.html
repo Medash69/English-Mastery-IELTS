@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12233c">
+  <meta name="description" content="Cours d’anglais A1–C1, exercices corrigés et préparation IELTS Academic.">
+  <title>English Mastery</title>
+  <link rel="icon" href="./icons/mastery.png" type="image/png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer type="module" src="./app.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Aller au contenu</a>
+  <div id="shell">
+    <aside id="sidebar" aria-label="Navigation principale"></aside>
+    <div class="workspace">
+      <header class="top" id="top">
+        <button id="menu-toggle" class="icon-button toggle" type="button" aria-label="Afficher la navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div id="breadcrumb" class="breadcrumb"></div>
+        <button id="search-toggle" class="search-entry" type="button"><span aria-hidden="true">⌕</span> <span>Rechercher un cours</span> <kbd>Ctrl K</kbd></button>
+        <button id="language-toggle" type="button" class="icon-button language-toggle" aria-label="Change language" title="Change language">EN</button>
+        <a class="profile" id="profile-link" href="#profile" aria-label="Mon profil" data-i18n-ignore>EM</a>
+      </header>
+      <main id="main" tabindex="-1"><p class="loading">Chargement du parcours…</p></main>
+      <footer>English Mastery <span>•</span> A1 → C1 <a href="#sources">Sources et références</a></footer>
+    </div>
+  </div>
+  <dialog id="search-dialog" aria-labelledby="search-heading">
+    <div class="search-head"><h2 id="search-heading">Rechercher</h2><form method="dialog"><button class="icon-button" aria-label="Fermer">×</button></form></div>
+    <input id="global-query" type="search" autocomplete="off" placeholder="Temps, conditionnels, IELTS…" aria-label="Rechercher un cours">
+    <div id="search-results"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Active JavaScript dans ton navigateur pour utiliser English Mastery.</noscript>
+</body>
+</html>

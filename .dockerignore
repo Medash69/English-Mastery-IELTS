@@ -1,0 +1,6 @@
+*
+!backend/
+!backend/server.py
+!backend/materials.json
+!frontend/
+!frontend/**

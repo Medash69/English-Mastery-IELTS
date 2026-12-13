@@ -1,0 +1,1 @@
+{"name":"english-mastery","private":true,"type":"module","scripts":{"test":"node --test tests/learning.test.mjs tests/content.test.mjs tests/state.test.mjs"},"dependencies":{"gsap":"^3.15.1"}}

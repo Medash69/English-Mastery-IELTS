@@ -1,0 +1,6 @@
+/data/
+/materials/
+/node_modules/
+.env
+__pycache__/
+*.pyc
