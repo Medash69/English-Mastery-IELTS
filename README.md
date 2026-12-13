@@ -1,4 +1,24 @@
-# English Mastery
+# English Mastery IELTS
+
+Application éducative gratuite pour progresser de A1 à C1 et préparer l’IELTS Academic. Elle propose des cours de grammaire, conjugaison, vocabulaire, exercices corrigés, diagnostics, examens blancs et suivi personnel.
+
+[![Tests](https://img.shields.io/badge/tests-Python%20%2B%20JavaScript-green)](tests/)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/)
+
+## Installation rapide depuis GitHub
+
+Le dépôt contient le code dans le sous-dossier `english-mastery`. Sous Windows :
+
+```powershell
+git clone https://github.com/Medash69/English-Mastery-IELTS.git
+cd English-Mastery-IELTS\english-mastery
+python --version
+python backend\server.py --open
+```
+
+Ouvre ensuite `http://127.0.0.1:8765/`. Si la commande `python` n’existe pas, utilise `py -3 backend\server.py --open`. Python 3.10 ou plus récent est nécessaire. Node.js 20 ou plus récent est seulement nécessaire pour exécuter les tests JavaScript.
+
+Les supports PDF/audio privés ne sont pas inclus dans Git. Pour obtenir toutes les ressources, copie `materials/` depuis ton ordinateur source dans le dossier cloné. Sans ce dossier, l’application fonctionne mais les ressources locales ne seront pas disponibles.
 
 Parcours personnel d’anglais de A1 à C1 et préparation à l’IELTS Academic. Les cours, corrections et menus sont accessibles en français ou en anglais via le bouton **EN / FR**.
 
@@ -16,6 +36,36 @@ La commande est volontairement relative. Elle fonctionne aussi si le dossier pri
 Ouvrir [English Mastery](http://127.0.0.1:8765/) dans le navigateur. Garder la fenêtre du serveur ouverte pendant l’étude. Ctrl+C arrête le serveur. La commande `python backend/server.py --port 8766` change le port.
 
 Si Windows reconnaît seulement le lanceur Python, utiliser `py -3 backend/server.py --open`. Python suffit pour lancer le site. Node.js est utile pour les tests et Docker est une option de lancement.
+
+## Utilisation conseillée
+
+1. Crée ton profil dans **Mon profil**.
+2. Passe le diagnostic général de 100 questions et le diagnostic IELTS.
+3. Consulte les recommandations dans **Mon parcours** et **Mes points faibles**.
+4. Étudie une règle, puis fais les séries **Identifier**, **Appliquer** et **En contexte**.
+5. Travaille Listening, Reading, Writing et Speaking avec les examens blancs.
+6. Consulte **Historique des tests** et exporte régulièrement ta progression depuis **Paramètres**.
+
+Chaque question vaut un point. Les exercices sont notés sur 10. La progression est enregistrée dans `data/progress.sqlite3` et synchronisée avec le navigateur du profil connecté.
+
+## Hébergement et GitHub Pages
+
+GitHub peut héberger le dépôt et publier une version **statique** avec GitHub Pages. En revanche, GitHub Pages ne peut pas exécuter `backend/server.py` ni Python côté serveur. GitHub Pages est destiné aux fichiers statiques et ne prend pas en charge les langages serveur comme Python ([documentation GitHub Pages](https://docs.github.com/en/enterprise-cloud%40latest/pages/getting-started-with-github-pages/creating-a-github-pages-site)).
+
+- GitHub Pages convient pour une démonstration des cours statiques.
+- GitHub Pages ne convient pas à la version complète avec profils, historique, SQLite et API.
+- Pour la version complète, déploie Docker ou le serveur Python sur Render, Railway, Fly.io ou un VPS.
+
+Pour activer Pages, ouvre **Settings → Pages → Build and deployment**, choisis **GitHub Actions**, puis publie uniquement une version statique. GitHub recommande une action qui publie un artefact statique après chaque push ([configuration Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-github-pages-site)). Cette version n’aura pas le backend ni la sauvegarde des profils.
+
+Pour lancer la version complète avec Docker :
+
+```powershell
+cd English-Mastery-IELTS\english-mastery
+docker compose up --build
+```
+
+Le déploiement public doit utiliser HTTPS, une sauvegarde persistante de `data/`, des variables secrètes hors du dépôt et des supports dont les licences autorisent la redistribution.
 
 ## Où commencer
 
